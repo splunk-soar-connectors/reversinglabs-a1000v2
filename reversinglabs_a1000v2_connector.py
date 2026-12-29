@@ -281,7 +281,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
             file_obj.write(response.content)
 
         success, msg, _vault_id = vault.vault_add(
-            file_location=file_path, container=self.get_container_id(), file_name="{}.pdf".format(param.get("hash"))
+            file_location=file_path,
+            container=self.get_container_id(),
+            file_name="{}.pdf".format(param.get("hash")),
         )
         if not success:
             raise Exception(f"Unable to store file in Vault. Error details: {msg}")
@@ -456,7 +458,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
     def _handle_create_dynamic_analysis_report(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
-        response = self.a1000.create_dynamic_analysis_report(sample_hash=param.get("hash"), report_format="pdf")
+        response = self.a1000.create_dynamic_analysis_report(
+            sample_hash=param.get("hash"), report_format="pdf"
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -465,7 +469,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
     def _handle_check_dynamic_analysis_report_status(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
-        response = self.a1000.check_dynamic_analysis_report_status(sample_hash=param.get("hash"), report_format="pdf")
+        response = self.a1000.check_dynamic_analysis_report_status(
+            sample_hash=param.get("hash"), report_format="pdf"
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -474,7 +480,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
     def _handle_download_dynamic_analysis_report(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
-        response = self.a1000.download_dynamic_analysis_report(sample_hash=param.get("hash"), report_format="pdf")
+        response = self.a1000.download_dynamic_analysis_report(
+            sample_hash=param.get("hash"), report_format="pdf"
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -483,7 +491,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
             file_obj.write(response.content)
 
         success, msg, _vault_id = vault.vault_add(
-            file_location=file_path, container=self.get_container_id(), file_name="dynamic-{}.pdf".format(param.get("hash"))
+            file_location=file_path,
+            container=self.get_container_id(),
+            file_name="dynamic-{}.pdf".format(param.get("hash")),
         )
         if not success:
             raise Exception(f"Unable to store file in Vault. Error details: {msg}")
@@ -513,7 +523,10 @@ class ReversinglabsA1000V2Connector(BaseConnector):
         if param.get("fields"):
             fields = param.get("fields").split(",")
         response = self.a1000.get_detailed_report_v2(
-            sample_hashes=param.get("hash"), retry=param.get("retry"), fields=fields, skip_reanalysis=param.get("skip_reanalysis")
+            sample_hashes=param.get("hash"),
+            retry=param.get("retry"),
+            fields=fields,
+            skip_reanalysis=param.get("skip_reanalysis"),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -524,7 +537,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         response = self.a1000.get_classification_v3(
-            sample_hash=param.get("hash"), local_only=param.get("local_only"), av_scanners=param.get("av_scanners")
+            sample_hash=param.get("hash"),
+            local_only=param.get("local_only"),
+            av_scanners=param.get("av_scanners"),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -534,7 +549,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
     def _handle_get_titaniumcore_report(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
-        response = self.a1000.get_titanium_core_report_v2(sample_hash=param.get("hash"), fields=self.TITANIUM_CORE_FIELDS)
+        response = self.a1000.get_titanium_core_report_v2(
+            sample_hash=param.get("hash"), fields=self.TITANIUM_CORE_FIELDS
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -640,7 +657,10 @@ class ReversinglabsA1000V2Connector(BaseConnector):
     def _handle_yara_create_ruleset(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
         response = self.a1000.create_or_update_yara_ruleset(
-            name=param.get("ruleset_name"), content=param.get("ruleset_text"), publish=param.get("publish"), ticloud=param.get("ticloud")
+            name=param.get("ruleset_name"),
+            content=param.get("ruleset_text"),
+            publish=param.get("publish"),
+            ticloud=param.get("ticloud"),
         )
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json())
@@ -737,7 +757,9 @@ class ReversinglabsA1000V2Connector(BaseConnector):
             file_obj.write(response.content)
 
         success, msg, _vault_id = vault.vault_add(
-            file_location=file_path, container=self.get_container_id(), file_name="extracted_from-{}.zip".format(param.get("hash"))
+            file_location=file_path,
+            container=self.get_container_id(),
+            file_name="extracted_from-{}.zip".format(param.get("hash")),
         )
         if not success:
             raise Exception(f"Unable to store file in Vault. Error details: {msg}")

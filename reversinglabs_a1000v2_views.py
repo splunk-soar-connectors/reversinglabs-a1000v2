@@ -17,7 +17,9 @@ def advanced_search(provides, all_app_runs, context):
     for summary, action_results in all_app_runs:
         for result in action_results:
             for x in result.get_data():
-                x["classification_color"] = color_code_classification(x.get("classification").upper())
+                x["classification_color"] = color_code_classification(
+                    x.get("classification").upper()
+                )
             context["data"] = result.get_data()
             context["results_found"] = f"Results found: {len(result.get_data())!s}"
             context["param"] = result.get_param()
@@ -31,7 +33,9 @@ def advanced_search_local(provides, all_app_runs, context):
             context["data"] = result.get_data()[0]
             context["param"] = result.get_param()
             for r in context["data"]["results"]:
-                r["classification_color"] = color_code_classification(r.get("classification").upper())
+                r["classification_color"] = color_code_classification(
+                    r.get("classification").upper()
+                )
 
     return "views/reversinglabs_advanced_search_local.html"
 
@@ -60,7 +64,9 @@ def get_detailed_report(provides, all_app_runs, context):
     for summary, action_results in all_app_runs:
         for result in action_results:
             context["data"] = result.get_data()[0]
-            context["classification"] = context["data"].get("results")[0].get("classification").upper()
+            context["classification"] = (
+                context["data"].get("results")[0].get("classification").upper()
+            )
             context["classification_color"] = color_code_classification(context["classification"])
             context["param"] = result.get_param()
 
@@ -71,7 +77,9 @@ def get_summary_report(provides, all_app_runs, context):
     for summary, action_results in all_app_runs:
         for result in action_results:
             context["data"] = result.get_data()[0]
-            context["classification"] = context["data"].get("results")[0].get("classification").upper()
+            context["classification"] = (
+                context["data"].get("results")[0].get("classification").upper()
+            )
             context["classification_color"] = color_code_classification(context["classification"])
             context["param"] = result.get_param()
 
@@ -144,7 +152,9 @@ def network_files_from_ip(provides, all_app_runs, context):
             context["data"] = result.get_data()[0]
             context["param"] = result.get_param()
             for x in context["data"].get("downloaded_files"):
-                x["classification_color"] = color_code_classification(x.get("classification").upper())
+                x["classification_color"] = color_code_classification(
+                    x.get("classification").upper()
+                )
 
     return "views/reversinglabs_network_files_from_ip.html"
 
@@ -172,8 +182,15 @@ def check_submitted_url_status(provides, all_app_runs, context):
         for result in action_results:
             context["data"] = result.get_data()[0]
             context["param"] = result.get_param()
-            if context["data"].get("report", {}).get("sample_summary", {}).get("classification", {}):
-                classification = context["data"]["report"]["sample_summary"]["classification"].upper()
+            if (
+                context["data"]
+                .get("report", {})
+                .get("sample_summary", {})
+                .get("classification", {})
+            ):
+                classification = context["data"]["report"]["sample_summary"][
+                    "classification"
+                ].upper()
                 context["classification_color"] = color_code_classification(classification)
                 context["classification"] = classification
 
@@ -223,8 +240,12 @@ def set_sample_classification(provides, all_app_runs, context):
             context["param"] = result.get_param()
             context["data"] = data
             if data["source"] == "local":
-                context["classification"] = data["content"].get("classification", "UNAVAILABLE").upper()
-                context["classification_color"] = color_code_classification(context["classification"])
+                context["classification"] = (
+                    data["content"].get("classification", "UNAVAILABLE").upper()
+                )
+                context["classification_color"] = color_code_classification(
+                    context["classification"]
+                )
 
     return "views/reversinglabs_set_sample_classification.html"
 
