@@ -22,8 +22,8 @@
         }
     ],
     "license": "Copyright (c) ReversingLabs, 2023-2026",
-    "app_version": "1.2.0",
-    "utctime_updated": "2026-10-21T16:51:01.100814Z",
+    "app_version": "1.2.1",
+    "utctime_updated": "2026-12-31T04:32:44.584304Z",
     "package_name": "phantom_reversinglabs_a1000v2",
     "main_module": "reversinglabs_a1000v2_connector.py",
     "min_phantom_version": "7.0.0",

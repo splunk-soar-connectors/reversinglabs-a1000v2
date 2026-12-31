@@ -1,7 +1,7 @@
 # Reversinglabs A1000 v2
 
 Publisher: ReversingLabs <br>
-Connector Version: 1.2.0 <br>
+Connector Version: 1.2.1 <br>
 Product Vendor: ReversingLabs <br>
 Product Name: A1000 <br>
 Minimum Product Version: 7.0.0
