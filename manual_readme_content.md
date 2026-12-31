@@ -1,11 +1,9 @@
 # Reversinglabs A1000 v2
 
 Publisher: ReversingLabs\
-Connector Version: 1.1.1\
 Product Vendor: ReversingLabs\
 Product Name: A1000\
-Product Version Supported (regex): ".\*"\
-Minimum Product Version: 5.5.0
+Product Version Supported (regex): ".\*"
 
 App integrates with ReversingLabs A1000 Malware Analysis Appliance APIs
 

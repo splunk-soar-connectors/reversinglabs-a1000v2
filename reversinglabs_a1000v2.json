@@ -7,7 +7,7 @@
     "logo": "logo_reversinglabs_a1000v2.svg",
     "logo_dark": "logo_reversinglabs_a1000v2_dark.svg",
     "product_name": "A1000",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "ReversingLabs",
     "contributors": [
@@ -26,7 +26,7 @@
     "utctime_updated": "2026-10-21T16:51:01.100814Z",
     "package_name": "phantom_reversinglabs_a1000v2",
     "main_module": "reversinglabs_a1000v2_connector.py",
-    "min_phantom_version": "6.2.1",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -4010,14 +4010,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "reversinglabs_sdk_py3",
-                "input_file": "wheels/py3/reversinglabs_sdk_py3-2.5.6-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
