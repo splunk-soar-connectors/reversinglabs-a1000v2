@@ -1,4 +1,4 @@
-# File: reversinglabs_a1000v2_views.py
+# This source file is reversinglabs_a1000v2_views.py.
 #
 # Copyright (c) ReversingLabs, 2023-2026
 #
